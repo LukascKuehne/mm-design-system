@@ -1,14 +1,14 @@
 ---
 id: selector-card-group
 name: SelectorCardGroup
-version: 0.1.0
+version: 0.2.0
 format: 2
 lifecycle: requested
 tier: core
 composition: composite
 category: forms
 status:
-  requirements: in_progress
+  requirements: complete
   design_specs: not_started
   implementation: not_started
   docs_guidance: in_progress
@@ -45,7 +45,8 @@ horizontal.
 
 - **Group**: the container
 - **Legend** (optional): the question
-- **Header** (optional): content above the cards
+- **Header** (optional): supporting content about the whole question, under the legend, such
+  as help text or a notice
 - **Cards**: SelectorCards
 - **Error message** (optional)
 
@@ -72,10 +73,9 @@ horizontal.
 
 ## Accessibility
 
-* [open] A1: The group's accessible name is the legend.
-* [open] A2: A group without a visible legend still has an accessible name, set by the
-  consumer.
-* [open] A3: The error message is linked to the group as its description.
+* A1: The group's accessible name is the legend.
+* A2: A group with a hidden legend has an accessible name set by the consumer.
+* A3: The error message is the group's accessible description.
 
 ## Integration
 
@@ -100,7 +100,6 @@ horizontal.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| What is the header for, as distinct from the legend? | Designer | Before design changes | Open |
 
 ## Notes
 
