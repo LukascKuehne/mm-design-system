@@ -1,14 +1,14 @@
 ---
 id: filter-chip
 name: Filter Chip
-version: 0.1.0
+version: 0.2.0
 format: 2
 lifecycle: requested
 tier: core
 composition: composite
 category: forms
 status:
-  requirements: in_progress
+  requirements: complete
   design_specs: not_started
   implementation: not_started
   docs_guidance: in_progress
@@ -67,7 +67,7 @@ values; the menu itself, with its Apply and Reset actions.
 * F5: The option list allows several values to be selected at once.
 * F6: Changes in the menu apply to the results only when the Apply button is activated.
 * F7: Closing the menu any way other than the Apply button discards its unapplied changes.
-* [open] F8: The Reset button clears every option in the option list.
+* F8: The Reset button clears every option in the option list.
 * F9: Activating the clear button removes every applied value of that filter.
 * F10: A toggle chip has no trailing icon.
 * F11: A menu chip shows the chevron when no value is applied, and the clear button when one
@@ -85,14 +85,17 @@ values; the menu itself, with its Apply and Reset actions.
 * S5: Open: a menu chip while its menu is shown.
 * S6: Selected: a toggle chip that is on, or a menu chip with one or more applied values.
 * S7: Selected-hover.
-* [open] S8: Disabled: the chip can't be activated.
-* [review] S9: Toggle chips and menu chips share one selected appearance: a stronger border
+* [review] S8: Toggle chips and menu chips share one selected appearance: a stronger border
   and a bold label.
 
 ## Behaviour
 
-* [open] B1: The menu shows as a bottom sheet on mobile web and as a popover anchored to the
-  chip on desktop.
+* B1: Below the medium breakpoint, the menu shows as a bottom sheet.
+* B2: At the medium breakpoint and above, the menu shows as a popover anchored to the chip.
+* B3: The popover fades in when the menu opens and fades out when it closes.
+* B4: The bottom sheet slides up from the bottom edge when the menu opens and slides down when
+  it closes.
+* B5: Under reduced motion, the menu appears and disappears without fading or sliding.
 
 ## Content
 
@@ -108,9 +111,12 @@ values; the menu itself, with its Apply and Reset actions.
   shown, the counter's count as "and {n} more".
 * A3: After the clear button removes a filter, focus moves to the chip body.
 * A4: The chip announces nothing when results change; the page's results live region does.
-* [open] A5: A toggle chip sets `aria-pressed` to `true` when on and `false` when off.
-* [open] A6: A menu chip's body sets `aria-haspopup` and `aria-expanded`, `true` while the menu
-  is shown.
+* A5: A toggle chip sets `aria-pressed` to `true` when on and `false` when off.
+* A6: A menu chip's body sets `aria-haspopup` to `dialog`.
+* A7: A menu chip's body sets `aria-expanded` to `true` while the menu is shown and `false`
+  otherwise.
+* A8: Opening the menu moves focus to the first option in the option list.
+* A9: Closing the menu, by any means, returns focus to the chip body.
 
 ## Integration
 
@@ -119,7 +125,7 @@ values; the menu itself, with its Apply and Reset actions.
 * I1: The option list uses the Checkbox component for each value.
 * I2: The Apply button and Reset button use the Button component.
 
-**Children:** Checkbox, Button (no CRDs yet)
+**Children:** Checkbox (with label) and Button, in the component library (no CRDs yet)
 
 **Used in:** the SERP and PLP filter row
 
@@ -130,22 +136,21 @@ values; the menu itself, with its Apply and Reset actions.
 - A checkmark on selected toggle chips: one selected look across the filter row.
 - Applying menu changes when the menu closes: it makes the Apply button redundant and
   surprises users who meant to cancel.
+- A disabled state: a filter with no matching results is hidden instead, so the row holds no
+  dead controls.
+- Compact label text for A&D: the chip already uses the small text size, and a smaller one is
+  off the type scale.
 
 ## Open questions
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Does the Reset button apply at once, or wait for the Apply button? (F8) | Designer | Before menu design | Open |
-| Can a disabled chip with applied values still be cleared? When is a chip disabled rather than hidden? (S8) | Designer | Before design specs | Open |
-| Which breakpoint switches the menu from popover to bottom sheet? (B1) | Designer | Before menu design | Open |
-| Where does focus go when the menu opens and when it closes? | Designer | Before menu design | Open |
-| What moves when the menu opens and closes, and what happens under reduced motion? | Designer | Before menu design | Open |
-| Does A&D need compact label text (sticky on the Chips page), given the single size? | Designer, with A&D | Before design specs | Open |
-| Icons need colour tokens that stay in sync with text colour (sticky on the Chips page). New MM token or existing alias? | Designer | Before design specs | Open |
-| Do Checkbox and Button exist as library components the menu can use? | Designer | Before menu design | Open |
 
 ## Notes
 
+- Hiding a filter with no matching results is the page's job, not the chip's.
+- `Input / Select / Multiselect / Counter` in the component library is a close precedent for the
+  menu chip's option list and counter.
 - The filter row, not the chip, scrolls horizontally on mobile web when the chips don't fit.
   This belongs to a filter row CRD once one exists.
 
@@ -166,6 +171,12 @@ values; the menu itself, with its Apply and Reset actions.
   menu's content is specific to filtering.
 * 2026-12-04: Width is reserved for the bold label (F14), so neighbouring chips never shift
   when one is selected. Code-only: Figma shows the bold label without the reserved width.
+* 2026-12-04: The Reset button waits for the Apply button (F8, F6): only the Apply button
+  changes results, and the clear button already removes a filter in one step.
+* 2026-12-04: Icons take the same colour as the label in every state, with no icon-specific
+  tokens: an existing text colour does the job and keeps them in sync.
+* 2026-12-04: The menu is announced as a dialog (A6), not a menu: it holds checkboxes and
+  buttons, which a menu role doesn't allow.
 
 ---
 
