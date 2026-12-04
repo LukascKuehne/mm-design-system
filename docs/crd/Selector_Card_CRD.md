@@ -1,14 +1,14 @@
 ---
 id: selector-card
 name: SelectorCard
-version: 0.1.0
+version: 0.2.0
 format: 2
 lifecycle: requested
 tier: core
 composition: composite
 category: forms
 status:
-  requirements: in_progress
+  requirements: complete
   design_specs: not_started
   implementation: not_started
   docs_guidance: in_progress
@@ -35,7 +35,7 @@ options.
 ## Scope
 
 **In scope:** single choice (radio) and multiple choice (checkbox) cards, used in a
-SelectorCardGroup or, for a checkbox, on their own.
+SelectorCardGroup or on their own.
 
 **Out of scope:**
 
@@ -52,15 +52,16 @@ SelectorCardGroup or, for a checkbox, on their own.
 - **Label** (optional): a secondary line under the title
 - **Meta** (optional): short text in the title row, such as a price
 - **Trailing media** (optional): a badge
-- **Add-on** (optional): extra content below the title row
-- **Expanded content** (optional): content below the card's main row
+- **Add-on** (optional): short extra content under the title row that belongs to the option,
+  such as a delivery date
+- **Expanded content** (optional): a larger section below the card's main row, such as a form
 - **Error message** (optional)
 - **Focus ring**
 
 ## Functional requirements
 
 * F1: A card's control is a radio or a checkbox.
-* [open] F2: Activating anywhere on the card activates its control.
+* F2: Activating anywhere on the card activates its control.
 * F3: A card has one of two layouts: card, standing alone with its own border, or list, joined
   to its neighbours by shared dividers.
 * F4: A condensed card has less padding and smaller text than the default density.
@@ -89,10 +90,10 @@ SelectorCardGroup or, for a checkbox, on their own.
 
 ## Accessibility
 
-* [open] A1: The card's accessible name is the title.
-* [open] A2: The label and meta are the card's accessible description.
-* [open] A3: The error message is linked to the card's control as its description.
-* [open] A4: Showing or hiding expanded content doesn't move focus.
+* A1: The card's accessible name is the title.
+* A2: The card's accessible description is the label followed by the meta.
+* A3: The error message follows the label and meta in the card's accessible description.
+* A4: Showing or hiding expanded content doesn't move focus.
 
 ## Integration
 
@@ -100,11 +101,10 @@ SelectorCardGroup or, for a checkbox, on their own.
 
 * I1: The control uses the Radio or Checkbox component.
 * I2: Trailing media uses the Badge component.
-* [open] I3: A card used without a SelectorCardGroup has a checkbox control.
 
 **Children:** Radio, Checkbox, Badge (no CRDs yet)
 
-**Used in:** SelectorCardGroup; on its own as a single checkbox card
+**Used in:** SelectorCardGroup; on its own
 
 ## Ruled out
 
@@ -115,7 +115,6 @@ SelectorCardGroup or, for a checkbox, on their own.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| What is the add-on for, as distinct from expanded content? | Designer | Before design changes | Open |
 
 ## Notes
 
@@ -133,6 +132,8 @@ SelectorCardGroup or, for a checkbox, on their own.
 * 2026-12-04: Expanded content is consumer-controlled (F5), not tied to selection: some content
   helps shoppers decide before they choose.
 * 2026-12-04: Both the card and its group can show an error message: standalone cards need one.
+* 2026-12-04: Radio cards may stand alone, outside a SelectorCardGroup: some layouts place
+  cards apart.
 * 2026-12-04: Unavailable options stay visible and disabled when shoppers need to know they
   exist; options that never apply are hidden.
 
@@ -167,5 +168,8 @@ SelectorCardGroup or, for a checkbox, on their own.
 - Meta holds a price, a price difference such as "+€2,00", or other short text.
 
 ## Gotchas
+
+- Radio cards placed apart, outside a SelectorCardGroup, still need grouping in code, or several
+  can be selected at once.
 
 ---
