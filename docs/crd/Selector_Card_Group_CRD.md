@@ -1,15 +1,15 @@
 ---
 id: selector-card-group
 name: SelectorCardGroup
-version: 0.2.0
+version: 0.2.1
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: composite
 category: forms
 status:
   requirements: complete
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
 figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-id=28839-9621
@@ -111,6 +111,16 @@ horizontal.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| variant | Variant | card | card, list | Passed to every card (I1) |
+| isCondensed | Variant | false | false, true | Passed to every card (I2) |
+| orientation | Variant | vertical | vertical, horizontal | |
+| hasLegend | Boolean | true | | |
+| Legend | Text | Legend | | |
+| hasHeader | Boolean | false | | |
+| Header slot | Slot | | | |
+| Cards slot | Slot | | SelectorCard | |
+| hasError | Boolean | false | | |
+| Error | Text | Error message | | |
 
 ## Design decisions
 

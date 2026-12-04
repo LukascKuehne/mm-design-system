@@ -1,15 +1,15 @@
 ---
 id: selector-card
 name: SelectorCard
-version: 0.2.0
+version: 0.2.1
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: composite
 category: forms
 status:
   requirements: complete
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
 figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-id=28783-212
@@ -115,6 +115,7 @@ SelectorCardGroup or on their own.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
+| Add an MM token for the focus ring's corner radius | Designer | Before build | Open |
 
 ## Notes
 
@@ -126,9 +127,28 @@ SelectorCardGroup or on their own.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| state | Variant | default | default, hover, selected, selected+hover, disabled, error | |
+| variant | Variant | card | card, list | |
+| isCondensed | Variant | false | false, true | |
+| hasFocus | Boolean | false | | Figma-only: shows the focus ring for specs |
+| hasExpandedContent | Boolean | false | | |
+| Expanded content slot | Slot | | | |
+| hasError | Boolean | true | | Has an effect in the error state only |
+| Error | Text | Error message | | |
+| control (content part) | Variant | radio | radio, checkbox | |
+| textSize (content part) | Variant | large | large, small | |
+| hasControl (content part) | Boolean | true | | Keep on: a card always has a control (F1) |
+| Title, Label, Meta (content part) | Text | | | |
+| hasLabel, hasMeta (content part) | Boolean | | | |
+| hasLeadingMedia, Leading Media slot (content part) | Boolean, Slot | | | |
+| hasTrailingMedia, Trailing Media slot (content part) | Boolean, Slot | | | |
+| hasAddon, Addon slot (content part) | Boolean, Slot | | | |
 
 ## Design decisions
 
+* 2026-12-04: Disabled cards use the MM disabled background, not a striped image: a token can
+  restyle it.
+* 2026-12-04: The focus ring's corner radius keeps a raw-value binding until an MM token exists.
 * 2026-12-04: Expanded content is consumer-controlled (F5), not tied to selection: some content
   helps shoppers decide before they choose.
 * 2026-12-04: Both the card and its group can show an error message: standalone cards need one.
