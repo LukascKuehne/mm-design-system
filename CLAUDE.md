@@ -10,3 +10,10 @@ Your design system repo, built with the design system workflow kit (starter edit
   accessibility and the glossary
 
 Add your own notes below. Leave the import line above as it is.
+
+## This repo's own setup
+
+- **Not the starter Figma file.** The component file binds tokens from two published libraries,
+  MDS – Tokens and MM – Tokens, and icons from Ohmnicons (`docs/design/design-foundations.md`
+  § Files). The starter rule "One Figma file, no publish gates" does not apply: **publish gates
+  apply to MM – Tokens**, and MDS – Tokens is read-only (changes are proposals).

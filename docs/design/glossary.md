@@ -17,7 +17,17 @@ if that differs.
 
 | Term | Means | Also called |
 |---|---|---|
-| *Example (Acme):* Shelf | The horizontal scrolling row of cards on a home screen | `Carousel` in the code |
+| MDS | The shared base token library, MDS – Tokens. Read-only here: changes are proposals to its owners | `--mds-…` in code |
+| MM – Tokens | The Metro Markets token library, collection `mm-core`, layered on MDS. Where new tokens go | `mm-core` |
+| Ohmnicons | The icon library: `icon / {Name}` sets with five sizes | |
+| `core` | The raw-value token tier: colour ramps, scales, fonts. Never bound directly by components | Primitives (kit term) |
+| `alias` | The token tier components bind: what a value is for. Always points at a `core` token | Semantic (kit term) |
+| `base` / `stack` | A colour pair: `base` is the fill, `stack` the text and icons sitting on it | |
+| A&D | Acquire and Discover: the area that owns the marketplace landing page, search result pages and category pages | |
+| SERP | Search engine results page: the marketplace's search results | |
+| PLP | Product listing page, e.g. a category page | |
+| Filter chip | A chip that selects or removes a product filter, on SERP and PLP | `Filter Chip` in Figma |
+| Input chip | A chip showing a value the user entered, which they can remove. Not the same as a filter chip | `Input Chip` in Figma |
 
 # Part 2 · Kit terms
 

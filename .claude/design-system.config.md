@@ -17,8 +17,8 @@ column; leave the Key column alone**, because the skills look values up by key.
 
 | Key | Value | Notes |
 |---|---|---|
-| `name` | | The design system's name, used in prose: "the {name} library" |
-| `org` | | The organisation that owns it |
+| `name` | MM Design System | The design system's name, used in prose: "the {name} library" |
+| `org` | LukascKuehne | The organisation that owns it |
 | `skill_prefix` | ds | Skills are named `{prefix}-crd-write` etc. |
 | `support_channel` | [Issues on the starter repo](https://github.com/nobody-wants-this/CRD-DS-workflow-starter/issues) | Where questions the sources can't answer go: a Slack or Teams channel, with link |
 
@@ -29,7 +29,7 @@ group, never an email.
 
 | Key | Value | Gate |
 |---|---|---|
-| `publisher` | You (the designer) | Publishes the Figma libraries: every publish gate |
+| `publisher` | You (the designer) for MM – Tokens and the component file. MDS – Tokens: the MDS owners; changes there are proposals | Publishes the Figma libraries: every publish gate |
 | `ready_for_dev_awarder` | You (the designer) | Sole owner of the ready-for-dev mark |
 | `skill_owners` | You (the designer) | Contributors propose edits to skills and reference docs; these people make them |
 
@@ -38,8 +38,8 @@ group, never an email.
 | Key | Value | Notes |
 |---|---|---|
 | `host` | GitHub | GitHub, GitLab, Azure Repos, Bitbucket |
-| `slug` | | e.g. `acme/design-system` |
-| `url` | | |
+| `slug` | LukascKuehne/mm-design-system | e.g. `acme/design-system` |
+| `url` | https://github.com/LukascKuehne/mm-design-system | |
 | `default_branch` | main | e.g. `main` |
 | `integration_branch` | main | The branch PRs merge into. Same as `default_branch` if there's no separate one |
 | `direct_push` | Yes | Yes / No. No = every change, docs included, goes via branch and PR |
@@ -182,9 +182,9 @@ person, then apply. They never auto-apply and never invent one.
 
 | Key | Value | Notes |
 |---|---|---|
-| `org` | | A seat that can edit here is needed to write |
-| `component_library` | | File name and key |
-| `token_files` | See `design_foundations` § Files | Tiers, keys and modes live with the design facts |
+| `org` | METRO Markets GmbH (Full seat) | A seat that can edit here is needed to write |
+| `component_library` | Core Components (Chip) (Copy), `6eBMsT6rIV3rKJE07YLBXD` | File name and key |
+| `token_files` | MDS – Tokens `CT41nh52bJY4AHGLrjpJuh` · MM – Tokens `JyLb528MGZVnMxvKdj0Guk` · icons: Ohmnicons `Kpx6DYKKlJkrUsMYZfq51j`. Details in `design_foundations` § Files | Tiers, keys and modes live with the design facts |
 | `consumers_see_published_only` | Yes | Every token or library change needs `publisher` before anything downstream sees it |
 
 ### Library conventions
@@ -192,27 +192,27 @@ person, then apply. They never auto-apply and never invent one.
 | Key | Value | Notes |
 |---|---|---|
 | `page_layout` | kit | `kit` \| `team`. `team` = the conventions below describe the team's own layout, recorded at setup; `reference_page` is the source of truth |
-| `reference_page` | | The page whose layout every new component page copies. Under `kit`, the most recent page carrying the ready-for-dev symbol |
+| `reference_page` | — | The page whose layout every new component page copies. Under `kit`, the most recent page carrying the ready-for-dev symbol |
 | `set_name` | `{category}/{name}` | Lowercase kebab-case |
 | `wip_set_name` | `{category}/wip/.{name}` | A leading dot keeps it out of library publishing |
-| `page_name` | `❖  {Name} - {symbols}` | |
+| `page_name` | Keep existing page names (e.g. `Chips`); add status symbols after ` - ` | |
 | `wip_pages` | — | Pages where unfinished work lives. None in the starter: work happens on the component's own page |
-| `page_template` | ❖ Your first component | The designer duplicates it, renames it for their component and sketches their concept in its sketch area. The copy, under the Components header, becomes the component page |
-| `protected_pages` | Cover, Read me, Foundations, Icons, Doc utilities, ❖ Your first component | Pages skills never touch, e.g. foundations or utilities |
-| `canvas_background` | `#F4F4F4` (`neutral/100`) | Page background colour, if standardised |
-| `context_card` | Context card, on the Doc utilities page. Header links to the CRD only: no tracker | A frame at the top of each component page carrying its metadata |
+| `page_template` | — (doc frames are added beside the working sections on the existing component page) | The designer duplicates it, renames it for their component and sketches their concept in its sketch area. The copy, under the Components header, becomes the component page |
+| `protected_pages` | Project Card, Working Agreement, Guide for the team, Styles, HELPER, Backlog | Pages skills never touch, e.g. foundations or utilities |
+| `canvas_background` | `#E2E4EB` (not tokenised) | Page background colour, if standardised |
+| `context_card` | — (build locally at design stage) | A frame at the top of each component page carrying its metadata |
 | `doc_frames` | Component · Anatomy · Usage · Modes · Motion | Top-level frames on a component page, left to right. Each only where the component needs it |
 | `frame_names` | `{Component}`, `{Component} — anatomy`, `— usage`, `— modes`, `{Component} — {Movement}` per motion frame | |
 | `frame_heading` | `0N · {Name}` | e.g. `01 · Button`, `02 · Anatomy` |
 | `frame_spacing` | 160 | Horizontal gap between top-level frames, px |
-| `frame_fill` | `background/structure/base/neutral/default` | Token for the doc frames' background |
+| `frame_fill` | `alias/color/container/primary` | Token for the doc frames' background |
 | `frame_radius` | 16 | px, or a radius token |
-| `frame_spacing_tokens` | `spacing/3xl` (gap) · `spacing/4xl` (padding) | Gap and padding tokens used inside doc frames |
+| `frame_spacing_tokens` | `alias/spacing/container/primary/gap` (16, gap) · `alias/spacing/container/primary/padding` (24, padding) | Gap and padding tokens used inside doc frames |
 | `specimen_tile_outset` | 40 | px a backdrop tile extends beyond each variant |
 | `specimen_tile_gap` | 48 | Minimum px between backdrop tiles |
 | `responsive_widths` | 560 · 440 · 320 | Specimen widths for desktop · tablet · mobile in the modes frame |
 | `status_symbols_page` | — | A page in the library that explains the symbols below |
-| `doc_utilities` | Section header, Doc row, Doc note, Doc subhead, Component label, Anatomy pin, Axis label, Changelog entry, on the Doc utilities page | Components the documentation frames are built from (section header, doc row, anatomy pin…), or `—` to build them locally |
+| `doc_utilities` | — (build locally) | Components the documentation frames are built from (section header, doc row, anatomy pin…), or `—` to build them locally |
 | `assets_page` | — | The page holding asset artboards (logos, app icons) |
 | `app_icon_name` | — | Naming pattern for app or logo icons, e.g. `icons/app-{name}` |
 | `section_header_component` | — | Component used for artboard headers on asset pages |
@@ -246,7 +246,7 @@ and lives in `design_foundations`. This section holds only the switches skills n
 |---|---|---|
 | `standard` | WCAG 2.2 AA | |
 | `rules` | `docs/design/accessibility.md` | The global rules every component meets. The kit ships a WCAG 2.2 AA starter set; replace or extend it, or point at your own |
-| `contrast_must_pass` | Light, Dark | Every brand × theme mode combination that must pass |
+| `contrast_must_pass` | Tokens (the single mode) | Every brand × theme mode combination that must pass |
 | `contrast_latitude` | — | Demo or internal brands: make passable, don't block |
 
 ## Writing

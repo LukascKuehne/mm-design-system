@@ -2,8 +2,9 @@
 
 The facts `ds-design-component` and the CRD skills rely on. The skills carry the workflows.
 
-- **Part 1, Your system** describes the starter Figma file. It's the same for everyone, so it
-  comes filled in. When you change the file (new tokens, modes, styles), change this too.
+- **Part 1, Your system** describes the Metro Markets Figma setup: the MDS and MM token
+  libraries, the Ohmnicons icon library and the component file. Read from the files on
+  2026-12-04. When a library changes, change this too.
 - **Part 2, Working in Figma** is general Figma and Figma API knowledge for any system. Keep it,
   and add to it.
 
@@ -17,114 +18,162 @@ Rules for **changing or adding tokens** (tiers, naming, who decides) live in con
 
 ## Files
 
-One file does every job: your duplicate of the starter file, config § Figma →
-`component_library`.
+Four files. Tokens and icons live in published libraries; the component file consumes them.
 
-| Role | Holds |
-|---|---|
-| primitives | The Primitives collection: raw values, brand ones included |
-| semantic | The Semantic collection: what components bind |
-| component library | The Component collection, the components, icons and doc utilities |
+| Role | File | Key | Holds |
+|---|---|---|---|
+| base tokens | MDS – Tokens | `CT41nh52bJY4AHGLrjpJuh` | Collection `MDS`: 218 variables, `core` and `alias` |
+| MM tokens | MM – Tokens | `JyLb528MGZVnMxvKdj0Guk` | Collection `mm-core`: 36 variables extending MDS for Metro Markets |
+| icons | Ohmnicons | `Kpx6DYKKlJkrUsMYZfq51j` | Page MM Icons: 434 icon sets |
+| component library | config § Figma → `component_library` | | The components, text styles and effect styles |
+
+**Every token is remote in the component file.** It binds library variables, so a new or
+changed token is only visible there after its library is published (Part 2 § Publish gates).
+MDS is read-only for this repo; MM – Tokens is the designer's to change (`token_conventions`
+§ Who decides).
+
+The component file holds two local collections of its own: `Chat / Breakpoints` (2 variables,
+Desktop and Mobile) and an empty `Local Aliases`. Components don't bind either.
 
 ## Token tiers
 
-Primitives → Semantic → Component, by aliasing. Components bind **Semantic** or **Component**
-tokens only, never Primitives. What belongs in each tier: `token_conventions` § The three tiers.
+**`core` → `alias`**, by aliasing, in both libraries. Components and text styles bind **`alias`**.
+What belongs in each tier: `token_conventions` § The two tiers.
+
+The libraries cross-reference: MM `alias` tokens point at MDS `core` and at MM's own `core`, and
+one MDS token points into MM (`alias/radius/interaction` → MM `border/radius/medium-large`).
+
+There's no component tier. Component-specific detail is a gap to raise, not something to invent
+(`token_conventions` § Adding a token).
 
 ## Mode axes
 
-| Axis | Collections | Modes |
-|---|---|---|
-| Theme | Semantic, Component | `Light` (default), `Dark` |
-
-Figma sets modes per collection: **to show a frame in Dark, set both Semantic and Component to
-Dark.** No brand or breakpoint axes.
-
-Something already dark in Light, like a tooltip, uses the **inverse** context
-(`ink/inverse/…` on `background/structure/inverse/…`): the opposite of the theme, so it flips
-with it.
-
-## Component tokens
-
-The Component collection starts empty. Naming and when to add one: `token_conventions`
-§ Component names and § Adding a token.
-
-**Components bind `background/structure/*`, never `background/surface/*`.** Surface is the page
-itself; a component bound to it is a defect.
+None. `MDS` has one mode (`Tokens`), `mm-core` one (`Mode 1`). No theme, brand or breakpoint
+modes: there's no dark theme to check. Breakpoints are plain values (§ Layout).
 
 ## Naming
 
-Lowercase, `/`-separated. The patterns and code syntax: `token_conventions` § Semantic names and
-§ Doing it. Deprecated tokens follow config § Tokens → `deprecated_name`.
+Lowercase, `/`-separated, starting with the tier: `core/color/blue/base`,
+`alias/color/interaction/primary/hover/base`. The patterns: `token_conventions` § Names. Two MM
+tokens break the pattern (`border/radius/medium-large`, `layout/scale/*`, no `core/` prefix).
+Deprecated tokens follow config § Tokens → `deprecated_name`.
+
+## Colour
+
+The `alias` colour groups (MDS unless marked):
+
+| Group | Tokens | Use |
+|---|---|---|
+| `text` | `base`, `secondary`, `tertiary`, `title/base`, `title/secondary`, `title/inverted`; MM: `secondary/inverted` | Text and icons |
+| `container` | `primary` (white), `secondary` (blue tint), `tertiary` (grey tint) | Component and card backgrounds |
+| `page` | `base` | The page itself |
+| `separator` | `text`, `border/normal`, `border/soft`, `border/strong` | Dividers and outlines |
+| `interaction` | `primary`, `secondary`, `tertiary`, `danger`, `form`, `disabled`, `group`; MM: `link/disabled`, `form/disabled`, `disabled/base`, flat `secondary` and `tertiary` | Anything clickable |
+| `notification` | `error`, `warning`, `info`, `success`, `offline`, `invalid` | Messages and status |
+| `navigation` | `primary`, `secondary` | Header and nav bars |
+| `focus` | one token (blue tint) | The focus ring stroke |
+| MM `alert` | `info`, `warning`, `success`, `error` | Alert backgrounds |
+| MM `chart` | `categorical/1`–`4` | Data visualisation |
+| MM `overlay-backdrop` | one token | Scrims behind dialogs |
+
+**`base` and `stack`.** An interaction or notification token comes in pairs: `base` is the
+fill, `stack` is what sits on it (text and icon). `interaction/primary/base` is the blue
+button, `interaction/primary/stack` its white label. States nest inside: `…/hover/base`,
+`…/active/stack`, `…/visited/…`.
 
 ## Text styles
 
-`Display`, `Heading lg|md|sm`, `Body lg|md|sm`, `Label md|sm`, `Caption`, `Overline`.
+In the component file, local, every one bound to MDS variables (family, weight, size, leading).
 
-- Font family and weight bind to Semantic `font/family/*` and `font/weight/*`: `Display` and
-  `Heading lg|md` use `font/family/display`, the rest `font/family/body`. **Never pick a font by
-  hand.**
-- Size and line height are fixed numbers, not variables.
-- `Overline` uppercases via `textCase`. Type its text in sentence case.
-- No monospace style.
+| Group | Styles | Size / line height |
+|---|---|---|
+| `Title/Decorative` | `Intro strong`, `Intro`, `Intro small`, `Display` | Display 32/40 |
+| `Title` | `Title 1`–`Title 6` | 32/40 … 18/24 (Title 3) … 12/16 (Title 6) |
+| `Text/{large\|base\|small\|x-small}` | `regular`, `strong`, `link`, `strong link`, `description`, `description strong`, `description link`, `description link strong` | large 18/24 · base 16/24 · small 14/20 · x-small 12/16 |
+
+- One family, **Lato**, `core/font/family/base`; two weights, `Regular` and `Bold`
+  (`core/font/weight/*`). **Never pick a font by hand.**
+- `link` styles underline. `description` styles are the secondary-text variants.
+- No uppercase or monospace styles.
+- One style name is malformed: `Text/large/description linkleading text`.
 
 ## Spacing
 
-**One scale for gap and padding**, `spacing/*` in Semantic, in px.
+**Two alias scales, both on `core/scale/layout`**: `container` for layout inside surfaces,
+`interaction` for controls. Gap and padding are separate tokens with the same values.
 
-| Token | px | Use |
+| `core/scale/layout` | px | `alias/spacing/container` | `alias/spacing/interaction` |
+|---|---|---|---|
+| `xxxsmall` | 2 | | `gap-tiny`, `padding-tiny` |
+| `xxsmall` | 4 | `quaternary/gap`, `quaternary/padding` | `gap-smaller`, `padding-smaller` |
+| `xsmall` | 8 | `tertiary/gap`, `tertiary/padding` | `gap-small`, `padding-small` |
+| `small` | 12 | `secondary/gap` | `gap`, `padding` |
+| `base` | 16 | `primary/gap`, `secondary/padding` | `gap-large`, `padding-large` |
+| `medium` | 20 | | `gap-big`, `padding-big` |
+| `large` | 24 | `primary/padding` | |
+| `xlarge`, `xxlarge` | 32, 48 | | |
+
+MM adds `alias/layout/page-margin/{base|medium}` (16, 24) and `layout/scale/s-xsmall` (10),
+`x-xxlarge` (40).
+
+**Other numbers:**
+
+| Kind | Bind | Values |
 |---|---|---|
-| `3xs` | 2 | Inside dense controls |
-| `2xs` | 4 | An icon and its label |
-| `xs` | 8 | A control and its label |
-| `sm` | 12 | Padding inside compact components |
-| `md` | 16 | Default padding inside components and cards |
-| `lg` | 20 | Padding inside larger components |
-| `xl` | 24 | Between related groups |
-| `2xl` | 32 | Between sections inside a container |
-| `3xl` | 48 | Between rows in a doc frame |
-| `4xl` | 64 | Outer padding of a doc frame |
-| `5xl`–`7xl` | 80–128 | Page-level gaps and margins |
+| Radius | `alias/radius/*` | `container/primary` 4, `container/secondary` 4, `container/tertiary` 2, `interaction` 6 (MM), `rounded` 16 |
+| Border width | `alias/border/*` | `separator`, `focus`, `interaction/base`, `navigation/base` 1 · `interaction/active`, `interaction/form`, `notification` 2 · `navigation/active` 4 |
+| Font size | `alias/font-size/{text\|title}/*` | text 12–18, title 12–64 |
+| Line height | `alias/leading/*` | 16–40 |
+| Opacity | `core/opacity/*` | `transparent` 0 · `barely` 10 · `translucent` 20 · `semi` 40 · `frosted` 60 · `opaque` 100 |
 
-Width and height bind `size/*` (`xs` 16 to `2xl` 48); corners bind `radius/*`;
-strokes bind `border-width/*`.
+**No alias for a pill.** A fully rounded shape binds `core/border/radius/circle` (50) directly:
+the one accepted `core` binding, until an alias exists.
+
+## Layout
+
+MM breakpoints, `core/layout/breakpoint/*`: `xsmall` 320 · `small` 375 · `medium` 768 · `large`
+1024 · `xlarge` 1440 · `xxlarge` 1920. Page max width `alias/layout/max-width` (1440).
 
 ## Effects and icons
 
-- **Effect styles**, applied as styles, never rebuilt by hand:
-  - `Focus ring`: keyboard focus only. A gap in `background/structure/base/neutral/default`, then
-    a ring in `state/focus/color`. The spreads are fixed numbers (2 and 4), because Figma can't
-    bind a sum: change `state/focus/width` or `offset` and update the style too.
-  - `Elevation sm` (a menu) and `Elevation md` (a popover or dialog). The shadow colours bind
-    `shadow/sm` (sm) and `shadow/md/contact` + `shadow/md/ambient` (md). Light and Dark share the
-    same values, so shadows are barely visible on dark surfaces.
-- **Icons** live on the Icons page as `icon/{name}`, 24×24, outline only.
-  - **Sizes**: `size/md` (24) by default, `size/xs` (16) for small. No wrapper component: resize
-    the instance.
-  - **Recolour** the stroke on the `Vector` layer inside the instance, with an ink token.
-  - **Search**: each icon's description lists what it's for ("Tick, done, selected, confirm").
-  - No app or logo icons.
+- **Effect styles**, local in the component file, applied as styles, never rebuilt by hand.
+  None bind a colour variable: all are black at a fixed alpha.
+  - Drop shadows: `Shadow-small`, `Shadow-Medium`, `Shadow-large`, `Shadow-xx-large`, each but
+    the last with a `-hover` twin one step stronger.
+  - `Inner-shadow-small`, `Inner-shadow-medium`.
+  - No focus ring style: focus is a stroke in `alias/color/focus`, width `alias/border/focus`.
+- **Icons** come from Ohmnicons as `icon / {Name}` component sets, with a `Size` variant:
+  `small` 16 · `base` 24 · `medium` 32 · `bigger` 48 · `large` 80. Pick the size by variant,
+  don't resize. Masters (`_icon-Master / {Name}`) are internal: never instance them.
 
 ## System rules
 
 Each rule, and the question it raises for every new component.
 
-- **Single brand.** Nothing varies by brand.
-- **Interactive states belong to Component sets**, except action ink's hover and pressed. *Which
-  states does this component have, and do they need a Component set?*
-- **Contrast passes in Light and Dark** (config § Accessibility).
+- **Single brand, single theme.** Nothing varies by brand or mode.
+- **Interactive states live in variants**, coloured by the `interaction/*` state tokens
+  (`hover`, `active`, `visited`, `disabled`). *Which states does this component have, and does
+  each one have its `base` and `stack` token?*
+- **Contrast passes** in the one mode (config § Accessibility).
 
 ## Design conventions
 
 - **Text fits its container** in every variant, at the longest realistic content. It wraps or
   truncates; it never spills out.
 - **Nested corners**: an inner corner's radius is the outer radius minus the padding between
-  them, taken to the nearest `radius/*` token. At zero or less, the inner corner is square.
-- **Accent lines on rounded corners**: a side stripe either reaches past the end of the corner
-  curve (stripe width at least the radius) or the element has square corners. Never a stripe
-  that stops partway round the curve.
+  them, taken to the nearest radius token. At zero or less, the inner corner is square.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
+
+## About the designer
+
+- **Role:** product designer with some design system experience. Explain workflow terms, not
+  design basics.
+- **Platforms:** web, desktop and mobile web. One responsive component; check it across the MM
+  breakpoints (§ Layout).
+- **First component:** Filter Chip, in the Chips page of the component file.
+- **Challenge style:** direct and brisk. Short questions, a clear recommendation, push back on
+  weak reasoning, and still ask for reasons.
 
 ---
 
