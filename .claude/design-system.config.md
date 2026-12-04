@@ -198,9 +198,9 @@ person, then apply. They never auto-apply and never invent one.
 | `page_name` | Keep existing page names (e.g. `Chips`); add status symbols after ` - ` | |
 | `wip_pages` | — | Pages where unfinished work lives. None in the starter: work happens on the component's own page |
 | `page_template` | — (doc frames are added beside the working sections on the existing component page) | The designer duplicates it, renames it for their component and sketches their concept in its sketch area. The copy, under the Components header, becomes the component page |
-| `protected_pages` | Project Card, Working Agreement, Guide for the team, Styles, HELPER, Backlog | Pages skills never touch, e.g. foundations or utilities |
+| `protected_pages` | Project Card, Working Agreement, Guide for the team, Styles, HELPER, Doc utilities, Backlog | Pages skills never touch, e.g. foundations or utilities |
 | `canvas_background` | `#E2E4EB` (not tokenised) | Page background colour, if standardised |
-| `context_card` | — (build locally at design stage) | A frame at the top of each component page carrying its metadata |
+| `context_card` | `{Component} — context card`: a frame left of the component frame, built from Doc utilities notes. Sections: Links (CRD), Description, Status, Changelog | A frame at the top of each component page carrying its metadata |
 | `doc_frames` | Component · Anatomy · Usage · Modes · Motion | Top-level frames on a component page, left to right. Each only where the component needs it |
 | `frame_names` | `{Component}`, `{Component} — anatomy`, `— usage`, `— modes`, `{Component} — {Movement}` per motion frame | |
 | `frame_heading` | `0N · {Name}` | e.g. `01 · Button`, `02 · Anatomy` |
@@ -212,7 +212,7 @@ person, then apply. They never auto-apply and never invent one.
 | `specimen_tile_gap` | 48 | Minimum px between backdrop tiles |
 | `responsive_widths` | 560 · 440 · 320 | Specimen widths for desktop · tablet · mobile in the modes frame |
 | `status_symbols_page` | — | A page in the library that explains the symbols below |
-| `doc_utilities` | — (build locally) | Components the documentation frames are built from (section header, doc row, anatomy pin…), or `—` to build them locally |
+| `doc_utilities` | `doc/section-header`, `doc/note`, `doc/subhead`, `doc/label`, `doc/anatomy-pin`, on the Doc utilities page. Doc rows are plain auto-layout frames: a note beside a specimen | Components the documentation frames are built from (section header, doc row, anatomy pin…), or `—` to build them locally |
 | `assets_page` | — | The page holding asset artboards (logos, app icons) |
 | `app_icon_name` | — | Naming pattern for app or logo icons, e.g. `icons/app-{name}` |
 | `section_header_component` | — | Component used for artboard headers on asset pages |

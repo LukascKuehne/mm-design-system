@@ -1,15 +1,15 @@
 ---
 id: filter-chip
 name: Filter Chip
-version: 0.2.0
+version: 0.3.0
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: composite
 category: forms
 status:
   requirements: complete
-  design_specs: not_started
+  design_specs: complete
   implementation: not_started
   docs_guidance: in_progress
 figma: https://www.figma.com/design/6eBMsT6rIV3rKJE07YLBXD/Core-Components--Chip--Copy-?node-id=33005-4017
@@ -54,6 +54,8 @@ values; the menu itself, with its Apply and Reset actions.
   - **Trailing icon** (menu chips only): a **chevron**, or the **clear button** once a value is
     applied
 - **Menu** (menu chips only): a popover on desktop, a bottom sheet on mobile web, made up of:
+  - **Menu title** (bottom sheet only)
+  - **Close button** (bottom sheet only)
   - **Option list**: one checkbox per value
   - **Apply button**
   - **Reset button**
@@ -75,6 +77,7 @@ values; the menu itself, with its Apply and Reset actions.
 * F12: The label truncates with an ellipsis once the chip reaches its maximum width.
 * F13: The counter and trailing icon stay fully visible when the label truncates.
 * F14: A chip is the same width in its selected and unselected states, for the same content.
+* F15: Activating the close button closes the menu.
 
 ## States
 
@@ -96,6 +99,8 @@ values; the menu itself, with its Apply and Reset actions.
 * B4: The bottom sheet slides up from the bottom edge when the menu opens and slides down when
   it closes.
 * B5: Under reduced motion, the menu appears and disappears without fading or sliding.
+* B6: A long option list scrolls inside the menu; the Apply button and Reset button stay
+  visible.
 
 ## Content
 
@@ -103,6 +108,7 @@ values; the menu itself, with its Apply and Reset actions.
 * C2: With one or more applied values, the label shows the first applied value.
 * C3: With more than one applied value, the counter shows "+" and the number of further applied
   values.
+* C4: The menu title shows the filter's name.
 
 ## Accessibility
 
@@ -145,6 +151,8 @@ values; the menu itself, with its Apply and Reset actions.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
+| The MDS focus colour measures below the non-text contrast minimum on white. Will MDS darken it? | MDS owners, raised by the designer | Before build | Open |
+| The counter falls below text contrast on the pressed fill. Which colour fixes it? | Designer | With the MDS focus answer | Open |
 
 ## Notes
 
@@ -162,6 +170,15 @@ values; the menu itself, with its Apply and Reset actions.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| Type | Variant | menu | menu, toggle | |
+| State | Variant | default | default, hover, pressed, focus, open, selected, selected-hover | Open exists for menu chips only |
+| Label | Text | Label | | |
+| Show leading icon | Boolean | true | | Never on together with Show colour swatch (F4) |
+| Leading icon | Instance swap | DeliveryTruck | Ohmnicons icons | |
+| Show colour swatch | Boolean | false | | |
+| Show counter | Boolean | false | | |
+| Counter | Text | +1 | | |
+| Layout (menu) | Variant | popover | popover, bottom-sheet | Chosen by breakpoint in code (B1, B2), not by the consumer |
 
 ## Design decisions
 
@@ -175,6 +192,18 @@ values; the menu itself, with its Apply and Reset actions.
   changes results, and the clear button already removes a filter in one step.
 * 2026-12-04: Icons take the same colour as the label in every state, with no icon-specific
   tokens: an existing text colour does the job and keeps them in sync.
+* 2026-12-04: The open state (S5) looks like hover with the chevron pointing up, so it stays
+  distinct from selected.
+* 2026-12-04: The focus ring (S4) uses the MDS focus colour although it fails non-text contrast
+  on white: consistency with other MDS components; the fix is proposed to MDS.
+* 2026-12-04: The counter keeps its secondary colour in every state for now: its contrast fix is
+  bundled with the MDS focus colour fix.
+* 2026-12-04: The colour swatch's fill comes from product data, not a token: product colours
+  aren't part of the system.
+* 2026-12-04: The bottom sheet gets a menu title and close button (F15): mobile has no Escape
+  key and little outside area to tap.
+* 2026-12-04: The popover's minimum width is a code-owned raw value: no width token exists and
+  only this component needs one.
 * 2026-12-04: The menu is announced as a dialog (A6), not a menu: it holds checkboxes and
   buttons, which a menu role doesn't allow.
 
