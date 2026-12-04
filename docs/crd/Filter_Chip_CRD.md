@@ -1,7 +1,7 @@
 ---
 id: filter-chip
 name: Filter Chip
-version: 0.3.0
+version: 0.4.0
 format: 2
 lifecycle: active
 tier: core
@@ -11,7 +11,7 @@ status:
   requirements: complete
   design_specs: complete
   implementation: not_started
-  docs_guidance: in_progress
+  docs_guidance: complete
 figma: https://www.figma.com/design/6eBMsT6rIV3rKJE07YLBXD/Core-Components--Chip--Copy-?node-id=33005-4017
 docs_site:
 related_crds:
@@ -235,10 +235,20 @@ values; the menu itself, with its Apply and Reset actions.
 
 **Patterns:**
 
+- Applied filters move to the front of the row, so shoppers see what's active when the row
+  scrolls.
+- Show the colour swatch on a colour filter once a value is applied. With several colours
+  applied, the swatch shows the first, beside the counter. No swatch while nothing is applied.
+
 **Content:**
+
+- A toggle chip's label names the filter, not an action: "Free delivery", not "Show free
+  delivery".
+- Labels and options use catalogue names exactly as they appear in product data.
 
 ## Gotchas
 
 - Closing the menu without the Apply button throws away the user's ticks (F7).
+- Turning on both the leading icon and the colour swatch breaks F4: turn one off.
 
 ---
