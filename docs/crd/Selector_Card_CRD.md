@@ -1,7 +1,7 @@
 ---
 id: selector-card
 name: SelectorCard
-version: 0.2.2
+version: 0.2.3
 format: 2
 lifecycle: active
 tier: core
@@ -73,6 +73,8 @@ SelectorCardGroup or on their own.
   sets one.
 * F10: The control can be visually hidden; the card then shows selection through its border and
   fill only.
+* F11: In a disabled card, icons in leading and trailing media take the same colour as the
+  disabled title and label.
 
 ## States
 
