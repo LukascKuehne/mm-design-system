@@ -1,7 +1,7 @@
 ---
 id: selector-card
 name: SelectorCard
-version: 0.2.1
+version: 0.2.2
 format: 2
 lifecycle: active
 tier: core
@@ -17,7 +17,7 @@ docs_site:
 related_crds:
   dependency: []
   precedent: []
-last_updated: 2026-12-04
+last_updated: 2026-12-08
 ---
 
 # CRD: SelectorCard
@@ -46,7 +46,7 @@ SelectorCardGroup or on their own.
 ## Anatomy
 
 - **Card**: the selectable container
-- **Control**: a radio or a checkbox
+- **Control**: a radio or a checkbox, which can be visually hidden
 - **Leading media** (optional): an icon, a logo or a product image
 - **Title**
 - **Label** (optional): a secondary line under the title
@@ -71,6 +71,8 @@ SelectorCardGroup or on their own.
 * F8: A disabled card can't be selected.
 * F9: A card in error shows the error border; the error message shows only when the consumer
   sets one.
+* F10: The control can be visually hidden; the card then shows selection through its border and
+  fill only.
 
 ## States
 
@@ -94,6 +96,8 @@ SelectorCardGroup or on their own.
 * A2: The card's accessible description is the label followed by the meta.
 * A3: The error message follows the label and meta in the card's accessible description.
 * A4: Showing or hiding expanded content doesn't move focus.
+* A5: A card with a hidden control is still announced as a radio or a checkbox, with its checked
+  state.
 
 ## Integration
 
@@ -116,6 +120,7 @@ SelectorCardGroup or on their own.
 | Question | Owner | By | Status |
 |---|---|---|---|
 | Add an MM token for the focus ring's corner radius | Designer | Before build | Open |
+| Without a visible control, hover and selected+hover look almost the same. Does selection need a stronger cue? | Designer | Before build | Open |
 
 ## Notes
 
@@ -137,7 +142,7 @@ SelectorCardGroup or on their own.
 | Error | Text | Error message | | |
 | control (content part) | Variant | radio | radio, checkbox | |
 | textSize (content part) | Variant | large | large, small | |
-| hasControl (content part) | Boolean | true | | Keep on: a card always has a control (F1) |
+| hasControl (content part) | Boolean | true | | Off hides the control visually; the card still selects (F10) |
 | Title, Label, Meta (content part) | Text | | | |
 | hasLabel, hasMeta (content part) | Boolean | | | |
 | hasLeadingMedia, Leading Media slot (content part) | Boolean, Slot | | | |
@@ -146,6 +151,8 @@ SelectorCardGroup or on their own.
 
 ## Design decisions
 
+* 2026-12-08: The control can be hidden (F10): some option tiles read cleaner without a visible
+  radio or checkbox; selection stays visible through the card's border and fill.
 * 2026-12-04: Disabled cards use the MM disabled background, not a striped image: a token can
   restyle it.
 * 2026-12-04: The focus ring's corner radius keeps a raw-value binding until an MM token exists.
