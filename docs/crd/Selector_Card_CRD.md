@@ -1,7 +1,7 @@
 ---
 id: selector-card
 name: SelectorCard
-version: 0.2.4
+version: 0.2.5
 format: 2
 lifecycle: active
 tier: core
@@ -52,6 +52,8 @@ SelectorCardGroup or on their own.
 - **Title icon** (optional): directly after the title; a decorative icon, or a clickable info
   icon
 - **Label** (optional): a secondary line under the title
+- **Title media** (optional): a slot right after the title and label, as one block, centred
+  vertically in the row; an icon, a logo or a small badge
 - **Meta** (optional): short text in the title row, such as a price
 - **Trailing media** (optional): a badge
 - **Info button** (optional): at the end of the row; opens more details
@@ -84,6 +86,8 @@ SelectorCardGroup or on their own.
 * F13: A card has at most one interactive element besides its control: the info button or a
   clickable title icon.
 * F14: The title icon sits directly after the title.
+* F15: Title media follows the title and label as one block, centred vertically in the row.
+* F16: Title media holds only non-interactive content.
 
 ## States
 
@@ -172,9 +176,12 @@ SelectorCardGroup or on their own.
 | hasTitleIcon, Title icon (content part) | Boolean, Instance swap | false | Ohmnicons icons | The decorative title icon |
 | hasTitleInfoButton (content part) | Boolean | false | | The clickable title icon: always the Info icon (F12, A6, A7). Never with hasInfoButton (F13) |
 | hasInfoButton (content part) | Boolean | false | | Never with a clickable title icon (F13) |
+| hasTitleMedia, Title media slot (content part) | Boolean, Slot | false | | Non-interactive content only (F16) |
 
 ## Design decisions
 
+* 2026-12-08: Title media sits with the title and label (F15), not at the end of the row like
+  trailing media: some details belong next to the option's name.
 * 2026-12-08: Extra details are offered three ways: a link in the group header, text in the
   add-on, or an info button (F12, F13). Each fits a different amount and kind of detail.
 * 2026-12-08: The title icon can be decorative or clickable: product teams asked for both.
