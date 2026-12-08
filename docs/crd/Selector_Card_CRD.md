@@ -1,7 +1,7 @@
 ---
 id: selector-card
 name: SelectorCard
-version: 0.2.3
+version: 0.2.4
 format: 2
 lifecycle: active
 tier: core
@@ -49,9 +49,12 @@ SelectorCardGroup or on their own.
 - **Control**: a radio or a checkbox, which can be visually hidden
 - **Leading media** (optional): an icon, a logo or a product image
 - **Title**
+- **Title icon** (optional): directly after the title; a decorative icon, or a clickable info
+  icon
 - **Label** (optional): a secondary line under the title
 - **Meta** (optional): short text in the title row, such as a price
 - **Trailing media** (optional): a badge
+- **Info button** (optional): at the end of the row; opens more details
 - **Add-on** (optional): short extra content under the title row that belongs to the option,
   such as a delivery date
 - **Expanded content** (optional): a larger section below the card's main row, such as a form
@@ -61,7 +64,8 @@ SelectorCardGroup or on their own.
 ## Functional requirements
 
 * F1: A card's control is a radio or a checkbox.
-* F2: Activating anywhere on the card activates its control.
+* F2: Activating anywhere on the card, except the info button or a clickable title icon,
+  activates its control.
 * F3: A card has one of two layouts: card, standing alone with its own border, or list, joined
   to its neighbours by shared dividers.
 * F4: A condensed card has less padding and smaller text than the default density.
@@ -75,6 +79,11 @@ SelectorCardGroup or on their own.
   fill only.
 * F11: In a disabled card, icons in leading and trailing media take the same colour as the
   disabled title and label.
+* F12: The info button and a clickable title icon open a drawer or modal; they never change the
+  selection.
+* F13: A card has at most one interactive element besides its control: the info button or a
+  clickable title icon.
+* F14: The title icon sits directly after the title.
 
 ## States
 
@@ -100,6 +109,12 @@ SelectorCardGroup or on their own.
 * A4: Showing or hiding expanded content doesn't move focus.
 * A5: A card with a hidden control is still announced as a radio or a checkbox, with its checked
   state.
+* A6: The info button or clickable title icon is its own focusable control, after the card's
+  control in focus order.
+* A7: The info button or clickable title icon has the accessible name "More about" followed by
+  the title.
+* A8: A decorative title icon is hidden from screen readers; a title icon that carries meaning
+  has a text alternative, read with the title.
 
 ## Integration
 
@@ -108,12 +123,16 @@ SelectorCardGroup or on their own.
 * I1: The control uses the Radio or Checkbox component.
 * I2: Trailing media uses the Badge component.
 
-**Children:** Radio, Checkbox, Badge (no CRDs yet)
+* I3: The info button and a clickable title icon use the Icon Button component.
+
+**Children:** Radio, Checkbox, Badge, Icon Button (no CRDs yet)
 
 **Used in:** SelectorCardGroup; on its own
 
 ## Ruled out
 
+- Any other interactive content inside a card (links, steppers, toggles): it competes with the
+  card's own click target and breaks the radio or checkbox semantics.
 - A toggle (switch) control: a switch applies at once, while a selection card is a choice
   submitted with its form. On/off settings use Toggle.
 
@@ -150,9 +169,19 @@ SelectorCardGroup or on their own.
 | hasLeadingMedia, Leading Media slot (content part) | Boolean, Slot | | | |
 | hasTrailingMedia, Trailing Media slot (content part) | Boolean, Slot | | | |
 | hasAddon, Addon slot (content part) | Boolean, Slot | | | |
+| hasTitleIcon, Title icon (content part) | Boolean, Instance swap | false | Ohmnicons icons | The decorative title icon |
+| hasTitleInfoButton (content part) | Boolean | false | | The clickable title icon: always the Info icon (F12, A6, A7). Never with hasInfoButton (F13) |
+| hasInfoButton (content part) | Boolean | false | | Never with a clickable title icon (F13) |
 
 ## Design decisions
 
+* 2026-12-08: Extra details are offered three ways: a link in the group header, text in the
+  add-on, or an info button (F12, F13). Each fits a different amount and kind of detail.
+* 2026-12-08: The title icon can be decorative or clickable: product teams asked for both.
+* 2026-12-08: A clickable title icon is always the Info icon: one icon means "more details"
+  everywhere.
+* 2026-12-08: At most one interactive element besides the control (F13): click targets and tab
+  order stay predictable.
 * 2026-12-08: The control can be hidden (F10): some option tiles read cleaner without a visible
   radio or checkbox; selection stays visible through the card's border and fill.
 * 2026-12-04: Disabled cards use the MM disabled background, not a striped image: a token can
@@ -190,6 +219,12 @@ SelectorCardGroup or on their own.
 - For an on/off setting that applies at once: use Toggle.
 
 **Patterns:**
+
+- **Details for a whole group:** put a link in the SelectorCardGroup header that opens one drawer
+  explaining every option.
+- **Short details for one option:** write them in the add-on; no modal needed.
+- **Longer details for one option:** use the info button, or a clickable title icon, to open a
+  drawer or modal.
 
 **Content:**
 
