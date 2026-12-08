@@ -1,7 +1,7 @@
 ---
 id: selector-card
 name: SelectorCard
-version: 0.2.5
+version: 0.2.6
 format: 2
 lifecycle: active
 tier: core
@@ -86,7 +86,8 @@ SelectorCardGroup or on their own.
 * F13: A card has at most one interactive element besides its control: the info button or a
   clickable title icon.
 * F14: The title icon sits directly after the title.
-* F15: Title media follows the title and label as one block, centred vertically in the row.
+* F15: Title media follows the title and label as one block, centred vertically in the row, until
+  space runs out (B2).
 * F16: Title media holds only non-interactive content.
 
 ## States
@@ -100,6 +101,11 @@ SelectorCardGroup or on their own.
 * S7: Focus, on top of any other state.
 
 ## Behaviour
+
+* B1: When space runs out, the title and label wrap onto more lines; they never truncate.
+* B2: When space runs out, title media and trailing media move below the title and label.
+* B3: The control, meta and info button stay on the first line, aligned with the title, at every
+  width.
 
 ## Content
 
@@ -177,9 +183,13 @@ SelectorCardGroup or on their own.
 | hasTitleInfoButton (content part) | Boolean | false | | The clickable title icon: always the Info icon (F12, A6, A7). Never with hasInfoButton (F13) |
 | hasInfoButton (content part) | Boolean | false | | Never with a clickable title icon (F13) |
 | hasTitleMedia, Title media slot (content part) | Boolean, Slot | false | | Non-interactive content only (F16) |
+| width (content part) | Variant | regular | regular, narrow | Figma-only: don't build. Narrow shows B1–B3; pick it whenever the content doesn't fit |
 
 ## Design decisions
 
+* 2026-12-08: When space runs out, text wraps and media moves below it (B1–B3), while the
+  control, price and info button keep their place: the option stays readable and comparable at
+  320px and 400% zoom.
 * 2026-12-08: Title media sits with the title and label (F15), not at the end of the row like
   trailing media: some details belong next to the option's name.
 * 2026-12-08: Extra details are offered three ways: a link in the group header, text in the
